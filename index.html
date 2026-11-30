@@ -1,1 +1,128 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VietCuongXfile</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0715;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:40px 15px;
+ background:linear-gradient(135deg,#24004d,#7400a8,#ff2b91);
+}
+header h1{font-size:35px;margin:0}
+header p{color:#eee}
+main{max-width:900px;margin:auto;padding:20px}
+.search{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #a855f7;background:#171023;
+ color:white;font-size:16px;margin-bottom:20px;
+}
+.categories{
+ display:flex;flex-wrap:wrap;gap:10px;
+ margin-bottom:25px;
+}
+.categories button{
+ background:#1b102b;color:white;
+ border:1px solid #bb44ff;padding:10px 15px;
+ border-radius:20px;cursor:pointer;
+}
+.categories button:hover{background:#a000ff}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.card{
+ background:#171023;border:1px solid #8b35cc;
+ border-radius:15px;padding:18px;
+ box-shadow:0 0 12px #7000aa44;
+}
+.card h3{color:#e879ff;margin-top:0}
+.card p{color:#bbb}
+.card a{
+ display:block;text-align:center;
+ padding:12px;background:linear-gradient(90deg,#8b00ff,#ff2999);
+ color:white;text-decoration:none;border-radius:10px;
+ font-weight:bold;
+}
+.card a:hover{opacity:.8}
+footer{text-align:center;padding:30px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>VietCuongXfile</h1>
+<p>Kho tài nguyên của bạn</p>
+</header>
+
+<main>
+<input id="search" class="search"
+placeholder="Tìm kiếm tài nguyên..." oninput="render()">
+
+<div class="categories">
+<button onclick="setCat('ALL')">Tất cả</button>
+<button onclick="setCat('DPI')">DPI</button>
+<button onclick="setCat('CONFIG')">CONFIG</button>
+<button onclick="setCat('APP')">APP</button>
+<button onclick="setCat('GUIDE')">GUIDE</button>
+</div>
+
+<div class="grid" id="list"></div>
+</main>
+
+<footer>© 2026 VietCuongXfile</footer>
+
+<script>
+const items=[
+ {name:"DPI V1",cat:"DPI",desc:"Tài nguyên DPI V1",
+ link:"https://link4m.com/"},
+ {name:"DPI V2",cat:"DPI",desc:"Tài nguyên DPI V2",
+ link:"https://link4m.com/"},
+ {name:"DPI V3",cat:"DPI",desc:"Tài nguyên DPI V3",
+ link:"https://link4m.com/"},
+ {name:"CONFIG V1",cat:"CONFIG",desc:"Tài nguyên CONFIG V1",
+ link:"https://link4m.com/"},
+ {name:"CONFIG V2",cat:"CONFIG",desc:"Tài nguyên CONFIG V2",
+ link:"https://link4m.com/"},
+ {name:"APP V1",cat:"APP",desc:"Tài nguyên APP V1",
+ link:"https://link4m.com/"},
+ {name:"APP V2",cat:"APP",desc:"Tài nguyên APP V2",
+ link:"https://link4m.com/"},
+ {name:"GUIDE V1",cat:"GUIDE",desc:"Hướng dẫn sử dụng",
+ link:"https://link4m.com/"}
+];
+
+let category="ALL";
+
+function setCat(cat){
+ category=cat;
+ render();
+}
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=document.getElementById("list");
+
+ list.innerHTML=items.filter(x=>
+ (category==="ALL"||x.cat===category)&&
+ (x.name.toLowerCase().includes(q)||
+ x.desc.toLowerCase().includes(q))
+ ).map(x=>`
+ <div class="card">
+ <h3>${x.name}</h3>
+ <p>${x.desc}</p>
+ <a href="${x.link}" target="_blank"
+ rel="noopener noreferrer">Mở tài nguyên</a>
+ </div>
+ `).join("");
+}
+render();
+</script>
+</body>
+</html>
